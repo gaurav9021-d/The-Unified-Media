@@ -317,14 +317,14 @@ const JoinButton = styled.button`
 `;
 
 const teamMembers = [
-  { name: 'Aarav Sharma', role: 'Creative Designer', desc: 'Crafting visually stunning designs that connect brands with their audience.', img: 'men/32.jpg', instagram: '@aarav_designs', phone: '+1 (555) 123-4567', linkedin: 'in/aaravsharma' },
-  { name: 'Ethan Walker', role: 'Video Editor', desc: 'Bringing stories to life through dynamic editing and cinematic pacing.', img: 'men/44.jpg', instagram: '@ethan_edits', phone: '+1 (555) 234-5678', linkedin: 'in/ethanwalker' },
-  { name: 'Oliver Smith', role: 'Branding Expert', desc: 'Building memorable brand identities that stand the test of time.', img: 'men/55.jpg', instagram: '@oliver_brands', phone: '+1 (555) 345-6789', linkedin: 'in/oliversmith' },
-  { name: 'Liam Brown', role: 'Motion Designer', desc: 'Adding flair to the web with smooth and engaging motion graphics.', img: 'men/60.jpg', instagram: '@liam_motions', phone: '+1 (555) 456-7890', linkedin: 'in/liambrown' },
-  { name: 'Noah Müller', role: 'Graphic Designer', desc: 'Detail-oriented designer creating pixel-perfect digital assets.', img: 'men/67.jpg', instagram: '@noah_graphics', phone: '+1 (555) 567-8901', linkedin: 'in/noahmuller' },
-  { name: 'Lucas Silva', role: 'Social Media Manager', desc: 'Driving engagement and community growth across all platforms.', img: 'men/75.jpg', instagram: '@lucas_socials', phone: '+1 (555) 678-9012', linkedin: 'in/lucassilva' },
-  { name: 'Kenji Tanaka', role: 'Content Creator', desc: 'Producing trendsetting content that captivates and converts.', img: 'men/82.jpg', instagram: '@kenji_creates', phone: '+1 (555) 789-0123', linkedin: 'in/kenjitanaka' },
-  { name: 'Ahmed Hassan', role: 'Digital Marketer', desc: 'Strategizing data-driven campaigns to maximize ROI and reach.', img: 'men/90.jpg', instagram: '@ahmed_digital', phone: '+1 (555) 890-1234', linkedin: 'in/ahmedhassan' },
+  { name: 'Arundhati Shinde', role: 'Director of Operations', desc: 'Oversees organizational planning, operational execution, and cross-functional coordination to ensure seamless workflow.', img: 'women/32.jpg', instagram: '@arundhati_ops', phone: '+1 (555) 123-4567', linkedin: 'in/arundhatishinde' },
+  { name: 'Sakshant Waghmare', role: 'Director of Digital Media', desc: 'Manages digital platforms, social media presence, online campaigns, and audience engagement strategies.', img: 'men/44.jpg', instagram: '@sakshant_digital', phone: '+1 (555) 234-5678', linkedin: 'in/sakshantwaghmare' },
+  { name: 'Samiksha Bansod', role: 'Director of Content Strategy', desc: 'Develops content strategies, oversees editorial planning, and ensures consistent brand messaging across all platforms.', img: 'women/55.jpg', instagram: '@samiksha_content', phone: '+1 (555) 345-6789', linkedin: 'in/samikshabansod' },
+  { name: 'Aarya Khetan', role: 'Director of Public Relations & Partnerships', desc: 'Builds strategic partnerships, manages public relations, and strengthens stakeholder and media relationships.', img: 'women/60.jpg', instagram: '@aarya_pr', phone: '+1 (555) 456-7890', linkedin: 'in/aaryakhetan' },
+  { name: 'Gaurav Dhage', role: 'Director of Design & Technology', desc: 'Leads visual design, branding, and technology initiatives to enhance creative and digital experiences.', img: 'men/67.jpg', instagram: '@gaurav_design', phone: '+1 (555) 567-8901', linkedin: 'in/gauravdhage' },
+  { name: 'Gokul Pawar', role: 'Director of Marketing & Media Production', desc: 'Directs marketing campaigns and supervises multimedia production, including photography, videography, and promotional content.', img: 'men/75.jpg', instagram: '@gokul_media', phone: '+1 (555) 678-9012', linkedin: 'in/gokulpawar' },
+  { name: 'Adhishri Kadu', role: 'Director of Growth & Community Engagement', desc: 'Drives organizational growth through community outreach, engagement initiatives, and strategic collaborations.', img: 'women/82.jpg', instagram: '@adhishri_growth', phone: '+1 (555) 789-0123', linkedin: 'in/adhishrikadu' },
+  { name: 'Riaansh Nawale', role: 'Director of Coordination & Support', desc: 'Facilitates administrative coordination, internal communication, and operational support to ensure efficient organizational functioning.', img: 'men/90.jpg', instagram: '@riaansh_coord', phone: '+1 (555) 890-1234', linkedin: 'in/riaanshnawale' },
 ];
 
 const LinkedInIcon = () => (
