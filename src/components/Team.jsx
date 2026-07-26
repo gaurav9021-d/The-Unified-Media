@@ -440,6 +440,10 @@ const Team = () => {
                       <PhoneIcon />
                       <span>{member.phone}</span>
                     </div>
+                    <div>
+                      <LinkedInIcon />
+                      <span>LinkedIn</span>
+                    </div>
                   </ContactInfo>
                 </Overlay>
               </Card>
