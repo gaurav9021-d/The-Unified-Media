@@ -1,0 +1,2693 @@
+
+
+======================================================
+FILE: package.json
+======================================================
+
+{
+  "name": "new-web-unfied",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^12.12.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "styled-components": "^6.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "postcss": "^8.5.10",
+    "tailwindcss": "^4.2.2",
+    "vite": "^8.0.4"
+  }
+}
+
+
+======================================================
+FILE: vite.config.js
+======================================================
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    tailwindcss(),
+    react(),
+  ],
+})
+
+
+======================================================
+FILE: eslint.config.js
+======================================================
+
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        ecmaFeatures: { jsx: true },
+        sourceType: 'module',
+      },
+    },
+    rules: {
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    },
+  },
+])
+
+
+======================================================
+FILE: index.html
+======================================================
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <title>Unified Media | Social Media Agency</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+======================================================
+FILE: src/main.jsx
+======================================================
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+
+======================================================
+FILE: src/App.jsx
+======================================================
+
+import React, { useState } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Stats from './components/Stats';
+import Services from './components/Services';
+import Portfolio from './components/Portfolio';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import Team from './components/Team';
+import DomainProjects from './components/DomainProjects';
+import Pricing from './components/Pricing';
+import { useScrollReveal } from './hooks/useScrollReveal';
+
+function App() {
+  useScrollReveal(); // Initialize scroll observer
+  
+  const [activeDomain, setActiveDomain] = useState(null);
+
+  if (activeDomain) {
+    return (
+      <div className="min-h-screen font-sans bg-background text-text overflow-x-hidden">
+        <Navbar />
+        <main>
+          <DomainProjects domain={activeDomain} onBack={() => setActiveDomain(null)} />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen font-sans bg-background text-text overflow-x-hidden">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Team />
+        <Stats />
+        <Services onSelectDomain={setActiveDomain} />
+        <Portfolio />
+        <Pricing />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+export default App;
+
+
+======================================================
+FILE: src/firebase.js
+======================================================
+
+import { initializeApp } from "firebase/app";
+import { getFirestore } from "firebase/firestore";
+
+// TODO: Replace with your project's Firebase config object
+// You can find this in your Firebase Console -> Project Settings
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+// Initialize Cloud Firestore and get a reference to the service
+export const db = getFirestore(app);
+
+
+======================================================
+FILE: src/App.css
+======================================================
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+
+======================================================
+FILE: src/index.css
+======================================================
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #000000;
+  --color-background: #ffffff;
+  --color-text: #000000;
+  
+  --font-sans: "Outfit", "Inter", sans-serif;
+  --font-serif: "Outfit", "Inter", sans-serif; 
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@utility reveal-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@utility reveal-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+@utility delay-100 { transition-delay: 100ms; }
+@utility delay-200 { transition-delay: 200ms; }
+@utility delay-300 { transition-delay: 300ms; }
+@utility delay-400 { transition-delay: 400ms; }
+@utility delay-500 { transition-delay: 500ms; }
+
+.arch-mask {
+  border-radius: 999px 999px 0 0;
+}
+
+
+======================================================
+FILE: src/hooks/useScrollReveal.js
+======================================================
+
+import { useEffect } from 'react';
+
+export const useScrollReveal = () => {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Add visible class
+            entry.target.classList.add('reveal-visible');
+            entry.target.classList.remove('reveal-hidden');
+            // We only want the animation to trigger once
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { 
+        threshold: 0.1, // Trigger when 10% visible
+        rootMargin: '0px 0px -50px 0px' 
+      }
+    );
+
+    // Initial check and observe
+    const elements = document.querySelectorAll('.reveal-hidden');
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+};
+
+
+======================================================
+FILE: src/components/About.jsx
+======================================================
+
+const About = () => {
+  return (
+    <section id="about" className="px-6 md:px-12 max-w-7xl mx-auto py-24 md:py-32 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center">
+      <div className="order-2 lg:order-1 relative w-full aspect-[4/5] md:aspect-square rounded-[2rem] overflow-hidden reveal-hidden">
+        <img 
+          src="/assets/about.jpg" 
+          alt="About Unified Media" 
+          className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-primary/5 mix-blend-multiply"></div>
+      </div>
+      
+      <div className="order-1 lg:order-2 space-y-6 reveal-hidden delay-200">
+        <h3 className="uppercase tracking-widest text-sm text-primary/60 font-bold">About Us</h3>
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-primary leading-tight">
+          We are Unified Media, a creative agency helping brands grow through design, video editing, and storytelling.
+        </h2>
+        <div className="pt-8">
+          <button className="border-b-2 border-primary pb-1 text-primary font-bold hover:text-primary/70 hover:border-primary/70 transition-colors uppercase tracking-widest text-sm">
+            Meet The Team
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
+
+
+======================================================
+FILE: src/components/Contact.jsx
+======================================================
+
+import { useState } from 'react';
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from '../firebase';
+import styled from 'styled-components';
+
+const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMsg, setSuccessMsg] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.id]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setErrorMsg('');
+    setSuccessMsg(false);
+
+    try {
+      await addDoc(collection(db, "contacts"), {
+        ...formData,
+        timestamp: new Date()
+      });
+      
+      setSuccessMsg(true);
+      setFormData({ name: '', email: '', message: '' }); 
+    } catch (error) {
+      console.error("Error adding document: ", error);
+      setErrorMsg('Failed to send message. Please ensure Firebase is correctly configured with your API keys.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section id="contact" className="bg-[#ffffff] py-24 md:py-32 border-t-2 border-black">
+      <div className="px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24">
+        
+        {/* Contact Info (Left Side) */}
+        <div className="space-y-8 flex flex-col justify-center reveal-hidden">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-black leading-tight">
+            Let's build<br/>something bold.
+          </h2>
+          <p className="text-black text-lg font-medium leading-relaxed max-w-md">
+            Whether you need a complete rebrand or ongoing scalable systems, our command line is open. 
+          </p>
+          
+          <div className="pt-8 space-y-6">
+            <a href="mailto:theunifiedmedia08@gmail.com" className="flex items-center gap-4 text-black hover:opacity-70 transition-opacity group">
+              <div className="w-12 h-12 border-2 border-black flex items-center justify-center group-hover:bg-black transition-colors">
+                <svg className="group-hover:stroke-white transition-colors" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <span className="font-bold text-lg break-all">theunifiedmedia08@gmail.com</span>
+            </a>
+            
+            <a href="#" className="flex items-center gap-4 text-black hover:opacity-70 transition-opacity group">
+              <div className="w-12 h-12 border-2 border-black flex items-center justify-center group-hover:bg-black transition-colors">
+                <svg className="group-hover:stroke-white transition-colors" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <span className="font-bold text-lg">@unifiedmedia</span>
+            </a>
+          </div>
+        </div>
+        
+        {/* Brutalist Contact Form (Right Side) */}
+        <div className="relative reveal-hidden delay-200 w-full max-w-lg mx-auto lg:ml-auto lg:mr-0">
+          <StyledWrapper>
+            <div className="brutalist-card">
+              <div className="brutalist-card__header">
+                <div className="brutalist-card__icon">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                  </svg>
+                </div>
+                <div className="brutalist-card__alert">INITIATE</div>
+              </div>
+              <div className="brutalist-card__message">
+                Ready to execute? Transmit your project parameters directly into our pipeline below.
+              </div>
+              
+              <form onSubmit={handleSubmit}>
+                <div className="input-group">
+                  <label htmlFor="name">Name</label>
+                  <input 
+                    type="text" 
+                    id="name" 
+                    value={formData.name}
+                    onChange={handleChange}
+                    required 
+                    placeholder="Name" 
+                  />
+                </div>
+                
+                <div className="input-group">
+                  <label htmlFor="email">Email Address</label>
+                  <input 
+                    type="email" 
+                    id="email" 
+                    value={formData.email}
+                    onChange={handleChange}
+                    required 
+                    placeholder="Email Address" 
+                  />
+                </div>
+                
+                <div className="input-group">
+                  <label htmlFor="message">Message</label>
+                  <textarea 
+                    id="message" 
+                    rows="4" 
+                    value={formData.message}
+                    onChange={handleChange}
+                    required 
+                    placeholder="Tell us about your project..." 
+                  ></textarea>
+                </div>
+
+                {successMsg && (
+                  <div className="brutalist-card__message" style={{color: '#28963c', borderBottomColor: '#28963c'}}>
+                    TRANSMISSION SUCCESSFUL.
+                  </div>
+                )}
+                
+                {errorMsg && (
+                  <div className="brutalist-card__message" style={{color: '#ff0000', borderBottomColor: '#ff0000'}}>
+                    ERROR: {errorMsg}
+                  </div>
+                )}
+
+                <div className="brutalist-card__actions">
+                  <button type="submit" disabled={isSubmitting} className="brutalist-card__button brutalist-card__button--read cursor-pointer w-full">
+                    {isSubmitting ? 'TRANSMITTING...' : 'SEND MESSAGE'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </StyledWrapper>
+        </div>
+        
+      </div>
+    </section>
+  );
+};
+
+// --- STYLED COMPONENTS --- //
+
+const StyledWrapper = styled.div`
+  width: 100%;
+
+  .brutalist-card {
+    width: 100%;
+    border: 4px solid #000;
+    background-color: #fff;
+    padding: 2rem;
+    box-shadow: 12px 12px 0 #000;
+  }
+
+  .brutalist-card__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #000;
+    padding-bottom: 1rem;
+  }
+
+  .brutalist-card__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    padding: 0.5rem;
+  }
+
+  .brutalist-card__icon svg {
+    height: 1.75rem;
+    width: 1.75rem;
+    fill: #fff;
+  }
+
+  .brutalist-card__alert {
+    font-weight: 900;
+    color: #000;
+    font-size: 1.75rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  .brutalist-card__message {
+    margin-top: 1rem;
+    color: #000;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-bottom: 3px solid #000;
+    padding-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  /* Form Styling matching the Brutalist identity */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .input-group label {
+    font-weight: 900;
+    color: #000;
+    font-size: 1rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .input-group input, 
+  .input-group textarea {
+    width: 100%;
+    border: 3px solid #000;
+    padding: 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 5px 5px 0 #000;
+    outline: none;
+    box-sizing: border-box;
+    background: #fff;
+    color: #000;
+    resize: none;
+  }
+
+  .input-group input::placeholder, 
+  .input-group textarea::placeholder {
+    color: #00000060;
+    font-weight: 600;
+  }
+
+  .input-group input:focus, 
+  .input-group textarea:focus {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 #000;
+    background: #f9f9f9;
+  }
+
+  .brutalist-card__actions {
+    margin-top: 0.5rem;
+  }
+
+  .brutalist-card__button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    border: 3px solid #000;
+    background-color: #fff;
+    color: #000;
+    position: relative;
+    transition: all 0.2s ease;
+    box-shadow: 6px 6px 0 #000;
+    overflow: hidden;
+    text-decoration: none;
+  }
+
+  .brutalist-card__button--read {
+    background-color: #000;
+    color: #fff;
+  }
+
+  .brutalist-card__button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: all 0.6s;
+  }
+
+  .brutalist-card__button:hover::before {
+    left: 100%;
+  }
+
+  .brutalist-card__button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 #000;
+  }
+
+  .brutalist-card__button--read:hover {
+    background-color: #000;
+    border-color: #000;
+    color: #fff;
+  }
+
+  .brutalist-card__button:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+  }
+  
+  .brutalist-card__button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 6px 6px 0 #000;
+  }
+`;
+
+export default Contact;
+
+
+======================================================
+FILE: src/components/DomainProjects.jsx
+======================================================
+
+import React, { useEffect } from 'react';
+import styled from 'styled-components';
+
+const domainProjectsData = {
+  "Creative Design": [
+    { title: "E-Commerce Website", category: "UI/UX Prototyping", img: "/assets/portfolio_1.png" },
+    { title: "Brand Identity Layout", category: "Graphic & Layout Design", img: "/assets/portfolio_2.png" },
+    { title: "Art Direction Campaign", category: "Digital Art Direction", img: "/assets/portfolio_3.png" },
+    { title: "Ad Creative", category: "Ad Creative Design", img: "/assets/portfolio_4.png" }
+  ],
+  "Photography": [
+    { title: "Sneaker Spotlight", category: "Product Photography", img: "/assets/portfolio_5.png" },
+    { title: "CEO Headshots", category: "Corporate Headshots", img: "/assets/portfolio_6.png" },
+    { title: "Fashion Retouching", category: "In-Studio Retouching", img: "/assets/portfolio_1.png" }
+  ],
+  "Video Editing": [
+    { title: "Tech Product Launch", category: "Motion Graphics", img: "/assets/portfolio_2.png" },
+    { title: "TikTok Ad Campaign", category: "Short-Form Content", img: "/assets/portfolio_3.png" }
+  ],
+  "Branding": [
+    { title: "Startup Logo", category: "Logo Conceptualization", img: "/assets/portfolio_4.png" },
+    { title: "Fintech Guideline", category: "Brand Guidelines", img: "/assets/portfolio_5.png" }
+  ],
+  "Content": [
+    { title: "Tech Blog", category: "SEO Copywriting", img: "/assets/portfolio_6.png" },
+    { title: "Newsletter Series", category: "Email Marketing", img: "/assets/portfolio_1.png" }
+  ],
+  "Social Media Management": [
+    { title: "Q3 Campaign", category: "Content Calendar", img: "/assets/portfolio_2.png" },
+    { title: "Growth Report", category: "Analytics", img: "/assets/portfolio_3.png" }
+  ]
+};
+
+const DomainProjects = ({ domain, onBack }) => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [domain]);
+
+  const projects = domainProjectsData[domain] || domainProjectsData["Creative Design"];
+
+  return (
+    <Container className="fade-in">
+      <Header>
+        <BackButton onClick={onBack}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Back to Homepage
+        </BackButton>
+        <Title>{domain} Projects</Title>
+        <Subtitle>Explore our recent work in {domain.toLowerCase()}.</Subtitle>
+      </Header>
+      
+      <Grid>
+        {projects.map((project, idx) => (
+          <Card key={idx}>
+            <ImageContainer>
+              <img src={project.img} alt={project.title} />
+            </ImageContainer>
+            
+            <Info>
+              <ProjectTitle>{project.title}</ProjectTitle>
+              <ProjectCategory>{project.category}</ProjectCategory>
+            </Info>
+            
+            <Overlay>
+              <ViewProjectBtn>View Project</ViewProjectBtn>
+            </Overlay>
+          </Card>
+        ))}
+      </Grid>
+    </Container>
+  );
+};
+
+// --- STYLED COMPONENTS --- //
+
+const Container = styled.div`
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 120px 30px 100px;
+  min-height: 100vh;
+  animation: fadeIn 0.4s ease forwards;
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+`;
+
+const Header = styled.div`
+  margin-bottom: 60px;
+  text-align: center;
+  position: relative;
+`;
+
+const BackButton = styled.button`
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #000000;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 768px) {
+    position: relative;
+    top: auto;
+    transform: none;
+    margin-bottom: 20px;
+    justify-content: center;
+    width: 100%;
+  }
+`;
+
+const Title = styled.h2`
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+`;
+
+const Subtitle = styled.p`
+  font-size: 1.1rem;
+  color: #666;
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+`;
+
+const ImageContainer = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 90px);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+`;
+
+const Info = styled.div`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  background: white;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+`;
+
+const Overlay = styled.div`
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  z-index: 5;
+  backdrop-filter: blur(4px);
+`;
+
+const ViewProjectBtn = styled.button`
+  background-color: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 0.75rem 2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transform: translateY(20px);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+`;
+
+const ImageWrapper = styled.div`
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+`;
+
+const Card = styled.div`
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #ffffff;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  &:hover ${ImageContainer} img {
+    transform: scale(1.08);
+  }
+
+  &:hover ${Overlay} {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:hover ${ViewProjectBtn} {
+    transform: translateY(0);
+  }
+`;
+
+const ProjectTitle = styled.h3`
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+
+const ProjectCategory = styled.p`
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #000000;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+`;
+
+export default DomainProjects;
+
+
+======================================================
+FILE: src/components/Footer.jsx
+======================================================
+
+const Footer = () => {
+  return (
+    <footer className="bg-primary text-white py-16">
+      <div className="px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+        <div className="text-2xl font-bold tracking-tight">Unified Media</div>
+        <div className="flex gap-8 text-sm text-white/60">
+          <a href="#" className="hover:text-white transition-colors">Instagram</a>
+          <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+          <a href="#" className="hover:text-white transition-colors">Twitter</a>
+        </div>
+        <div className="text-xs text-white/40">
+          © {new Date().getFullYear()} Unified Media. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+
+
+======================================================
+FILE: src/components/Hero.jsx
+======================================================
+
+import styled from 'styled-components';
+
+const Hero = () => {
+  return (
+    <Section>
+      <div className="grid-background" />
+      <div className="content-container px-6 md:px-12 max-w-5xl mx-auto pt-32 pb-24 md:pt-48 md:pb-32 flex flex-col items-center text-center relative z-10">
+        <div className="space-y-10 reveal-hidden">
+          <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold leading-[1.05] tracking-tight text-primary">
+            We Build Brands<br/>
+            That Stand Out
+          </h1>
+          <p className="text-text/70 max-w-2xl mx-auto leading-relaxed text-lg md:text-xl font-medium tracking-wide">
+            Design, Video Editing & Social Media Growth tailored explicitly for dominant content pipelines.
+          </p>
+          <div className="pt-8 flex justify-center">
+            <StyledWrapper>
+              <a className="fancy" href="#services">
+                <span className="top-key" />
+                <span className="text">Get Started</span>
+                <span className="bottom-key-1" />
+                <span className="bottom-key-2" />
+              </a>
+            </StyledWrapper>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+};
+
+// --- STYLED COMPONENTS --- //
+
+const Section = styled.section`
+  position: relative;
+  width: 100%;
+  background-color: #ffffff; /* pure white background */
+  
+  .grid-background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+      linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+    background-size: 20px 30px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      #000 60%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      #000 60%,
+      transparent 100%
+    );
+  }
+`;
+
+/* UIVERSE FANCY BUTTON LOGIC */
+const StyledWrapper = styled.div`
+  .fancy {
+   background-color: transparent;
+   border: 3px solid #000;
+   border-radius: 0;
+   box-sizing: border-box;
+   color: #fff;
+   cursor: pointer;
+   display: inline-block;
+   font-weight: 800;
+   letter-spacing: 0.05em;
+   margin: 0;
+   outline: none;
+   overflow: visible;
+   padding: 1.25em 3em;
+   position: relative;
+   text-align: center;
+   text-decoration: none;
+   text-transform: none;
+   transition: all 0.3s ease-in-out;
+   user-select: none;
+   font-size: 15px;
+  }
+
+  .fancy::before {
+   content: " ";
+   width: 1.5625rem;
+   height: 3px; /* Must match border width */
+   background: black;
+   top: 50%;
+   left: 1.5em;
+   position: absolute;
+   transform: translateY(-50%);
+   transform-origin: center;
+   transition: background 0.3s linear, width 0.3s linear;
+  }
+
+  .fancy .text {
+   font-size: 1.125em;
+   line-height: 1.33333em;
+   padding-left: 2em;
+   display: block;
+   text-align: left;
+   transition: all 0.3s ease-in-out;
+   text-transform: uppercase;
+   text-decoration: none;
+   color: black;
+  }
+
+  /* The keys create the "gap" illusion in the border. 
+     They MUST be identical to the parent background color (#fff). 
+     Original used #e8e8e8, but we transitioned building pure black/white */
+  .fancy .top-key {
+   height: 3px;
+   width: 1.5625rem;
+   top: -3px;
+   left: 0.625rem;
+   position: absolute;
+   background: #ffffff; 
+   transition: width 0.5s ease-out, left 0.3s ease-out;
+  }
+
+  .fancy .bottom-key-1 {
+   height: 3px;
+   width: 1.5625rem;
+   right: 1.875rem;
+   bottom: -3px;
+   position: absolute;
+   background: #ffffff;
+   transition: width 0.5s ease-out, right 0.3s ease-out;
+  }
+
+  .fancy .bottom-key-2 {
+   height: 3px;
+   width: 0.625rem;
+   right: 0.625rem;
+   bottom: -3px;
+   position: absolute;
+   background: #ffffff;
+   transition: width 0.5s ease-out, right 0.3s ease-out;
+  }
+
+  .fancy:hover {
+   color: white;
+   background: black;
+  }
+
+  .fancy:hover::before {
+   width: 0.9375rem;
+   background: white;
+  }
+
+  .fancy:hover .text {
+   color: white;
+   padding-left: 1.5em;
+  }
+
+  .fancy:hover .top-key {
+   left: -3px;
+   width: 0px;
+  }
+
+  .fancy:hover .bottom-key-1,
+  .fancy:hover .bottom-key-2 {
+   right: 0;
+   width: 0;
+  }
+`;
+
+export default Hero;
+
+
+======================================================
+FILE: src/components/Navbar.jsx
+======================================================
+
+import { useState, useEffect } from 'react';
+
+const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <>
+      <header 
+        className={`fixed w-full top-0 z-50 transition-all duration-300 ${
+          isScrolled 
+            ? 'bg-background/95 backdrop-blur-md shadow-sm py-4' 
+            : 'bg-transparent py-8'
+        }`}
+      >
+        <div className="px-6 md:px-12 flex justify-between items-center max-w-7xl mx-auto w-full">
+          <div className="text-xl md:text-2xl font-bold tracking-tight text-primary z-50 relative">
+            Unified Media
+          </div>
+          
+          <nav className="hidden md:flex gap-10 text-sm font-medium">
+            <a href="#" className="text-text/70 hover:text-primary transition-colors">Home</a>
+            <a href="#services" className="text-text/70 hover:text-primary transition-colors">Comprehensive Services</a>
+            <a href="#portfolio" className="text-text/70 hover:text-primary transition-colors">Portfolio</a>
+            <a href="#pricing" className="text-text/70 hover:text-primary transition-colors">Pricing</a>
+            <a href="#contact" className="text-text/70 hover:text-primary transition-colors">Contact</a>
+          </nav>
+          
+          <div className="hidden md:block">
+            <button className="bg-primary text-white px-7 py-2.5 rounded-full text-sm font-medium hover:bg-primary/90 transition-all hover:shadow-lg shadow-primary/20">
+              Start Project
+            </button>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button 
+            className="md:hidden z-50 relative p-2 text-primary focus:outline-none"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            <div className="flex flex-col gap-1.5 w-6">
+              <span className={`h-0.5 bg-primary rounded-full transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+              <span className={`h-0.5 bg-primary rounded-full transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}></span>
+              <span className={`h-0.5 bg-primary rounded-full transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Menu Overlay */}
+      <div 
+        className={`fixed inset-0 bg-background z-40 transition-transform duration-500 ease-in-out md:hidden flex flex-col justify-center items-center ${
+          isMobileMenuOpen ? 'translate-y-0' : '-translate-y-full'
+        }`}
+      >
+        <nav className="flex flex-col gap-8 text-2xl font-bold text-center">
+          <a href="#" onClick={() => setIsMobileMenuOpen(false)} className="text-primary hover:text-primary/70 transition-colors">Home</a>
+          <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="text-primary hover:text-primary/70 transition-colors">Comprehensive Services</a>
+          <a href="#portfolio" onClick={() => setIsMobileMenuOpen(false)} className="text-primary hover:text-primary/70 transition-colors">Portfolio</a>
+          <a href="#pricing" onClick={() => setIsMobileMenuOpen(false)} className="text-primary hover:text-primary/70 transition-colors">Pricing</a>
+          <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="text-primary hover:text-primary/70 transition-colors">Contact</a>
+        </nav>
+        <div className="mt-12">
+          <button 
+            className="bg-primary text-white px-8 py-3.5 rounded-full font-medium hover:bg-primary/90 transition-all"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            Start Project
+          </button>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;
+
+
+======================================================
+FILE: src/components/Portfolio.jsx
+======================================================
+
+import styled from 'styled-components';
+
+const projects = [
+  { 
+    title: "Poster Design", 
+    category: "Print & Digial Media", 
+    img: "/assets/portfolio_1.png" 
+  },
+  { 
+    title: "Logo Design", 
+    category: "Brand Identity", 
+    img: "/assets/portfolio_2.png" 
+  },
+  { 
+    title: "Thumbnail", 
+    category: "YouTube Optimization", 
+    img: "/assets/portfolio_3.png" 
+  },
+  { 
+    title: "Video Editing", 
+    category: "Content Production", 
+    img: "/assets/portfolio_4.png" 
+  },
+  { 
+    title: "Social Media Post", 
+    category: "Engagement Campaign", 
+    img: "/assets/portfolio_5.png" 
+  },
+  { 
+    title: "Branding", 
+    category: "Visual Identity System", 
+    img: "/assets/portfolio_6.png" 
+  },
+];
+
+const Portfolio = () => {
+  return (
+    <Section id="portfolio">
+      <Container>
+        <Header>
+          <Title>Selected Projects.</Title>
+        </Header>
+        
+        <Grid>
+          {projects.map((project, idx) => (
+            <Card key={idx} className={`delay-${(idx % 3 + 1) * 100}`}>
+              <ImageWrapper>
+                <img 
+                  src={project.img} 
+                  alt={project.title} 
+                />
+              </ImageWrapper>
+              
+              <Overlay>
+                <OverlayContent>
+                  <ProjectTitle>{project.title}</ProjectTitle>
+                  <ProjectCategory>{project.category}</ProjectCategory>
+                </OverlayContent>
+              </Overlay>
+            </Card>
+          ))}
+        </Grid>
+        
+        <Footer>
+          <Button>View All Projects</Button>
+        </Footer>
+      </Container>
+    </Section>
+  );
+};
+
+// --- STYLED COMPONENTS --- //
+
+const Section = styled.section`
+  padding: 100px 0;
+  background-color: #ffffff;
+`;
+
+const Container = styled.div`
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 30px;
+`;
+
+const Header = styled.div`
+  text-align: center;
+  margin-bottom: 70px;
+`;
+
+const Title = styled.h2`
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: -0.02em;
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+`;
+
+const OverlayContent = styled.div`
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  border: 2px solid #000000;
+  width: calc(100% - 40px);
+  margin-bottom: 20px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+`;
+
+const Overlay = styled.div`
+  position: absolute;
+  inset: 0;
+  background-color: rgba(31, 61, 43, 0.4);
+  opacity: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: opacity 0.4s ease;
+`;
+
+const ImageWrapper = styled.div`
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+`;
+
+const Card = styled.div`
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px rgba(31, 61, 43, 0.15); /* Soft Brutalism Shadow */
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #00000010;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 10px 10px 0px rgba(31, 61, 43, 0.1);
+  }
+
+  &:hover ${ImageWrapper} img {
+    transform: scale(1.08); /* Hover zoom effect */
+  }
+
+  &:hover ${Overlay} {
+    opacity: 1;
+  }
+
+  &:hover ${OverlayContent} {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const ProjectTitle = styled.h3`
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 4px;
+`;
+
+const ProjectCategory = styled.p`
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #000000a0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+`;
+
+const Footer = styled.div`
+  margin-top: 60px;
+  text-align: center;
+`;
+
+const Button = styled.button`
+  background: transparent;
+  color: #000000;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px 40px;
+  border: 2px solid #000000;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &:hover {
+    background: #000000;
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(31, 61, 43, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+`;
+
+export default Portfolio;
+
+
+======================================================
+FILE: src/components/Pricing.jsx
+======================================================
+
+import React from 'react';
+import styled from 'styled-components';
+
+const Pricing = () => {
+  const tiers = [
+    {
+      name: 'Launch',
+      price: '$999',
+      period: '/month',
+      desc: 'Perfect for emerging brands needing a strong foundation.',
+      features: [
+        'Basic Social Media Management (1 Platform)',
+        '4 Short-form Videos / Month',
+        'Standard Graphic Design Assets',
+        'Monthly Strategy Call',
+        'Basic Performance Reporting'
+      ],
+      isPopular: false,
+      buttonText: 'Get Started'
+    },
+    {
+      name: 'Growth',
+      price: '$2,499',
+      period: '/month',
+      desc: 'Comprehensive content pipeline for scaling businesses.',
+      features: [
+        'Dedicated Social Media Management (3 Platforms)',
+        '12 Short-form & 2 Long-form Videos / Month',
+        'Full Branding & UI/UX Support',
+        'Bi-weekly Strategy Meetings',
+        'Advanced Analytics & Growth Tracking'
+      ],
+      isPopular: true,
+      buttonText: 'Scale Now'
+    },
+    {
+      name: 'Domination',
+      price: 'Custom',
+      period: '',
+      desc: 'Elite level creative direction and total brand takeover.',
+      features: [
+        'Omnichannel Management (All Platforms)',
+        'Unlimited Video Output',
+        'Dedicated Art Director & Production Team',
+        'Daily Communication via Slack',
+        'Complete Revenue & Conversion Tracking'
+      ],
+      isPopular: false,
+      buttonText: 'Contact Us'
+    }
+  ];
+
+  return (
+    <Section id="pricing" className="reveal-hidden">
+      <div className="container mx-auto px-6 md:px-12 max-w-7xl">
+        <Header>
+          <Title>Simple, transparent pricing</Title>
+          <Subtitle>Choose the tier that accelerates your brand's growth.</Subtitle>
+        </Header>
+
+        <Grid>
+          {tiers.map((tier, index) => (
+            <PricingCard key={index} $isPopular={tier.isPopular} className="fade-in delay-100">
+              {tier.isPopular && <PopularBadge>Most Popular</PopularBadge>}
+              
+              <CardTop>
+                <TierName>{tier.name}</TierName>
+                <TierDesc>{tier.desc}</TierDesc>
+                <PriceWrapper>
+                  <Price>{tier.price}</Price>
+                  <Period>{tier.period}</Period>
+                </PriceWrapper>
+              </CardTop>
+
+              <FeaturesList>
+                {tier.features.map((feature, i) => (
+                  <FeatureItem key={i} $isPopular={tier.isPopular}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>{feature}</span>
+                  </FeatureItem>
+                ))}
+              </FeaturesList>
+
+              <ButtonWrapper>
+                <ActionBtn $isPopular={tier.isPopular}>{tier.buttonText}</ActionBtn>
+              </ButtonWrapper>
+            </PricingCard>
+          ))}
+        </Grid>
+      </div>
+    </Section>
+  );
+};
+
+// --- STYLED COMPONENTS --- //
+
+const Section = styled.section`
+  background-color: #ffffff;
+  padding: 8rem 0;
+  position: relative;
+`;
+
+const Header = styled.div`
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 5rem;
+`;
+
+const Title = styled.h2`
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+`;
+
+const Subtitle = styled.p`
+  font-size: 1.25rem;
+  color: #000000;
+  opacity: 0.7;
+  font-weight: 500;
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 2rem;
+  
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center; /* Aligns middle elevated card nicely */
+  }
+`;
+
+const PricingCard = styled.div`
+  background-color: ${props => props.$isPopular ? '#000000' : '#ffffff'};
+  color: ${props => props.$isPopular ? '#ffffff' : '#000000'};
+  border: 3px solid #000000;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: ${props => props.$isPopular ? 'scale(1.05)' : 'scale(1)'};
+  z-index: ${props => props.$isPopular ? '5' : '1'};
+  
+  box-shadow: ${props => props.$isPopular 
+    ? '0 25px 50px rgba(0, 0, 0, 0.25)' 
+    : '8px 8px 0px rgba(0, 0, 0, 1)'};
+
+  &:hover {
+    transform: ${props => props.$isPopular ? 'scale(1.05) translateY(-8px)' : 'scale(1) translateY(-8px)'};
+    box-shadow: ${props => props.$isPopular 
+      ? '0 30px 60px rgba(0, 0, 0, 0.3)' 
+      : '12px 12px 0px rgba(0, 0, 0, 1)'};
+  }
+`;
+
+const PopularBadge = styled.div`
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 30px;
+  white-space: nowrap;
+`;
+
+const CardTop = styled.div`
+  border-bottom: 2px solid ${props => props.color === '#ffffff' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)'};
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+`;
+
+const TierName = styled.h3`
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+`;
+
+const TierDesc = styled.p`
+  font-size: 0.95rem;
+  opacity: 0.8;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  min-height: 44px;
+`;
+
+const PriceWrapper = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+`;
+
+const Price = styled.span`
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+`;
+
+const Period = styled.span`
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.6;
+  text-transform: uppercase;
+`;
+
+const FeaturesList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex-grow: 1;
+  margin-bottom: 2.5rem;
+`;
+
+const FeatureItem = styled.li`
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: ${props => props.$isPopular ? '#ffffff' : '#000000'};
+  }
+`;
+
+const ButtonWrapper = styled.div`
+  margin-top: auto;
+`;
+
+const ActionBtn = styled.button`
+  width: 100%;
+  padding: 1.25rem;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  background-color: ${props => props.$isPopular ? '#ffffff' : 'transparent'};
+  color: ${props => props.$isPopular ? '#000000' : '#000000'};
+  border: 3px solid ${props => props.$isPopular ? '#ffffff' : '#000000'};
+
+  &:hover {
+    background-color: ${props => props.$isPopular ? 'transparent' : '#000000'};
+    color: ${props => props.$isPopular ? '#ffffff' : '#ffffff'};
+  }
+`;
+
+export default Pricing;
+
+
+======================================================
+FILE: src/components/Services.jsx
+======================================================
+
+import styled from 'styled-components';
+
+const categories = [
+  {
+    title: "Creative Design",
+    items: [
+      "Graphic & Layout Design",
+      "Digital Art Direction",
+      "UI/UX Prototyping",
+      "Ad Creative Design"
+    ]
+  },
+  {
+    title: "Photography",
+    items: [
+      "Product Spotlight Photography",
+      "Corporate Headshots",
+      "In-Studio Retouching",
+      "Dynamic Color Grading"
+    ]
+  },
+  {
+    title: "Video Editing",
+    items: [
+      "High-Retention Editing",
+      "Motion Graphics & VFX",
+      "Short-Form Content",
+      "Sound Design & Mixing"
+    ]
+  },
+  {
+    title: "Branding",
+    items: [
+      "Logo Conceptualization",
+      "Visual Identity Systems",
+      "Brand Guidelines",
+      "Typography Sourcing"
+    ]
+  },
+  {
+    title: "Content",
+    items: [
+      "SEO Copywriting",
+      "Engagement Scripts",
+      "Blog & Article Creation",
+      "Email Marketing Copy"
+    ]
+  },
+  {
+    title: "Social Media Management",
+    items: [
+      "Content Calendar Planning",
+      "Community Outreach",
+      "Performance Analytics",
+      "Trend Capitalization"
+    ]
+  }
+];
+
+const Services = ({ onSelectDomain }) => {
+  return (
+    <Section id="services" className="bg-background reveal-hidden">
+      <Container>
+        <Header>
+          <Title>Refined Offerings.</Title>
+          <Subtitle>
+            A high-end brutalist approach to creative services. We handle the pipeline, you handle the growth.
+          </Subtitle>
+        </Header>
+        
+        <Grid>
+          {categories.map((cat, idx) => (
+            <StyledWrapper key={idx}>
+              <div className="card">
+                <span className="card__title">{cat.title}</span>
+                
+                <ul className="card__content">
+                  {cat.items.map((item, idy) => (
+                    <li key={idy}>▸ {item}</li>
+                  ))}
+                </ul>
+                
+                <div className="card__form">
+                  <button className="card__button" onClick={() => onSelectDomain(cat.title)}>View Projects</button>
+                </div>
+              </div>
+            </StyledWrapper>
+          ))}
+        </Grid>
+      </Container>
+    </Section>
+  );
+};
+
+// --- STYLED COMPONENTS --- //
+
+const Section = styled.section`
+  padding: 100px 0;
+  border-top: 2px solid #00000020;
+  border-bottom: 2px solid #00000020;
+`;
+
+const Container = styled.div`
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 30px;
+`;
+
+const Header = styled.div`
+  text-align: center;
+  margin-bottom: 80px;
+`;
+
+const Title = styled.h2`
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+`;
+
+const Subtitle = styled.p`
+  font-size: 1.125rem;
+  color: #00000090;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  justify-items: center;
+`;
+
+/* BRUTALIST CSS DROPPED BY USER (ADAPTED FOR RESPONSIVE CARDS) */
+const StyledWrapper = styled.div`
+  width: 100%;
+  
+  .card {
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    background: #ffffff;
+    border: 4px solid #000000;
+    box-shadow: 12px 12px 0 #000000;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: 17px 17px 0 #000000;
+  }
+
+  .card__title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #000000;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 5px;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .card__title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #000000;
+    transform: translateX(-101%);
+    transition: transform 0.3s;
+  }
+
+  .card:hover .card__title::after {
+    transform: translateX(0);
+  }
+
+  .card__content {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #000000;
+    margin-bottom: 30px;
+    font-weight: 600;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .card__content li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card__form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: auto;
+  }
+
+  .card__button {
+    border: 3px solid #000000;
+    background: #000000;
+    color: #ffffff;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    width: 100%;
+  }
+
+  .card__button::before {
+    content: "View Projects";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #5ad641;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+  }
+
+  .card__button:hover::before {
+    transform: translateY(0);
+  }
+
+  .card__button:active {
+    transform: scale(0.95);
+  }
+`;
+
+export default Services;
+
+
+======================================================
+FILE: src/components/Stats.jsx
+======================================================
+
+const Stats = () => {
+  const stats = [
+    { label: "Projects Delivered", value: "450+" },
+    { label: "Brands Elevated", value: "50+" },
+    { label: "Impressions Generated", value: "12M+" },
+    { label: "Client Retention", value: "98%" }
+  ];
+
+  return (
+    <section className="bg-primary text-white py-16 md:py-20 border-y border-white/10">
+      <div className="px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 text-center divide-x-0 lg:divide-x lg:divide-white/10">
+          {stats.map((stat, idx) => (
+            <div key={idx} className={`flex flex-col space-y-2 reveal-hidden delay-${(idx + 1) * 100}`}>
+              <span className="text-5xl md:text-6xl font-bold tracking-tight">{stat.value}</span>
+              <span className="text-white/60 font-medium tracking-wide uppercase text-sm">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Stats;
+
+
+======================================================
+FILE: src/components/Team.jsx
+======================================================
+
+import React, { useState, useEffect } from 'react';
+import styled from 'styled-components';
+
+const TeamSection = styled.section`
+  background-color: #ffffff;
+  padding: 8rem 2rem;
+  color: #000000;
+  text-align: center;
+  position: relative;
+`;
+
+const IntroText = styled.h2`
+  font-size: 2.25rem;
+  font-weight: 700;
+  max-width: 800px;
+  margin: 0 auto 5rem;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+
+  @media (max-width: 768px) {
+    font-size: 1.75rem;
+    margin-bottom: 3rem;
+  }
+`;
+
+const CarouselContainer = styled.div`
+  width: 100%;
+  height: 600px; /* enough height for 3D rotation */
+  position: relative;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0 auto;
+
+  .inner {
+    --w: 210px;
+    --h: 310px;
+    --translateZ: 320px;
+    --rotateX: -4deg;
+    --perspective: 1200px;
+    position: absolute;
+    width: var(--w);
+    height: var(--h);
+    top: 15%;
+    left: calc(50% - (var(--w) / 2));
+    z-index: 2;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+`;
+
+const Controls = styled.div`
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 2rem;
+  z-index: 20;
+  pointer-events: none;
+
+  @media (max-width: 768px) {
+    padding: 0 0.5rem;
+  }
+`;
+
+const Card = styled.div`
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  /* Default state for background cards */
+  opacity: 0.4;
+  transform: rotateY(calc((360deg / var(--quantity)) * var(--index))) translateZ(calc(var(--translateZ) - 20px)) scale(0.85);
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+  cursor: default;
+  border: 1px solid rgba(31, 61, 43, 0.1);
+  filter: grayscale(40%);
+  pointer-events: none;
+  backface-visibility: hidden; /* Fixes 3D bleeding backwards */
+
+  /* Active center card state */
+  &.active {
+    opacity: 1;
+    transform: rotateY(calc((360deg / var(--quantity)) * var(--index))) translateZ(calc(var(--translateZ) + 40px)) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    filter: grayscale(0%);
+    pointer-events: auto; /* Active card is interactive */
+    z-index: 10;
+  }
+
+  &.active:hover {
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+  }
+
+  &.active:hover .overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .overlay {
+    pointer-events: none;
+  }
+
+  &.active .overlay {
+    pointer-events: auto;
+  }
+`;
+
+const ImageContainer = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 85px); /* Unbreakable: Top portion for Image */
+  overflow: hidden;
+  background-color: #f0f0f0;
+  border-radius: 12px 12px 0 0; /* Add top radius */
+`;
+
+const Image = styled.img`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 10%;
+  transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+`;
+
+const Info = styled.div`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85px; /* Unbreakable: Bottom 85px for Info */
+  padding: 0.5rem 1rem;
+  text-align: left;
+  background: white;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  box-sizing: border-box; 
+  border-radius: 0 0 12px 12px; /* Fix bottom corners leaking out */
+`;
+
+const Name = styled.h3`
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.15rem;
+  color: #000000;
+  letter-spacing: -0.02em;
+  white-space: nowrap; 
+`;
+
+const Role = styled.p`
+  font-size: 0.65rem;
+  color: #000000;
+  opacity: 0.65;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+`;
+
+const Overlay = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95); /* Pure black for new monochrome theme */
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  box-sizing: border-box;
+  border-radius: 12px; /* Add radius here so hover doesn't break rounded edges */
+`;
+
+const Description = styled.p`
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+  text-align: left;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -0.85rem;
+    left: 0;
+    width: 2.5rem;
+    height: 1.5px;
+    background: rgba(245, 241, 232, 0.4);
+  }
+`;
+
+const ContactInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  width: 100%;
+  margin-top: 0.5rem;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0.8;
+    transition: opacity 0.2s, transform 0.2s;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+  }
+  
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+`;
+
+const SocialIcons = styled.div`
+  display: flex;
+  gap: 1.25rem;
+  
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    
+    &:hover {
+      opacity: 0.8;
+      transform: translateY(-2px);
+    }
+  }
+`;
+
+const ButtonContainer = styled.div`
+  margin-top: 5rem;
+  display: flex;
+  justify-content: center;
+`;
+
+const JoinButton = styled.button`
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transform: skewX(-6deg); /* Reduced skew */
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  &:hover {
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(31, 61, 43, 0.15);
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+  
+  /* Un-skew text */
+  span {
+    display: inline-block;
+    transform: skewX(6deg);
+    letter-spacing: 0.05em;
+  }
+`;
+
+const teamMembers = [
+  { name: 'Aarav Sharma', role: 'Creative Designer', desc: 'Crafting visually stunning designs that connect brands with their audience.', img: 'men/32.jpg', instagram: '@aarav_designs', phone: '+1 (555) 123-4567', linkedin: 'in/aaravsharma' },
+  { name: 'Ethan Walker', role: 'Video Editor', desc: 'Bringing stories to life through dynamic editing and cinematic pacing.', img: 'men/44.jpg', instagram: '@ethan_edits', phone: '+1 (555) 234-5678', linkedin: 'in/ethanwalker' },
+  { name: 'Oliver Smith', role: 'Branding Expert', desc: 'Building memorable brand identities that stand the test of time.', img: 'men/55.jpg', instagram: '@oliver_brands', phone: '+1 (555) 345-6789', linkedin: 'in/oliversmith' },
+  { name: 'Liam Brown', role: 'Motion Designer', desc: 'Adding flair to the web with smooth and engaging motion graphics.', img: 'men/60.jpg', instagram: '@liam_motions', phone: '+1 (555) 456-7890', linkedin: 'in/liambrown' },
+  { name: 'Noah Müller', role: 'Graphic Designer', desc: 'Detail-oriented designer creating pixel-perfect digital assets.', img: 'men/67.jpg', instagram: '@noah_graphics', phone: '+1 (555) 567-8901', linkedin: 'in/noahmuller' },
+  { name: 'Lucas Silva', role: 'Social Media Manager', desc: 'Driving engagement and community growth across all platforms.', img: 'men/75.jpg', instagram: '@lucas_socials', phone: '+1 (555) 678-9012', linkedin: 'in/lucassilva' },
+  { name: 'Kenji Tanaka', role: 'Content Creator', desc: 'Producing trendsetting content that captivates and converts.', img: 'men/82.jpg', instagram: '@kenji_creates', phone: '+1 (555) 789-0123', linkedin: 'in/kenjitanaka' },
+  { name: 'Ahmed Hassan', role: 'Digital Marketer', desc: 'Strategizing data-driven campaigns to maximize ROI and reach.', img: 'men/90.jpg', instagram: '@ahmed_digital', phone: '+1 (555) 890-1234', linkedin: 'in/ahmedhassan' },
+];
+
+const LinkedInIcon = () => (
+  <svg viewBox="0 0 24 24">
+    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+  </svg>
+);
+
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24">
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+  </svg>
+);
+
+const PhoneIcon = () => (
+  <svg viewBox="0 0 24 24">
+    <path d="M20 22.621l-3.521-6.792c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.022-3.409-6.824-2.148 1.053c-1.267.621-3.1 3.518-2.64 6.711.233 1.621 1.096 3.864 3.125 6.845 2.14 3.14 4.545 4.88 6.467 5.518 2.656.883 5.46-.226 6.577-1.441l2.139-1.065z"/>
+  </svg>
+);
+
+const TooltipButton = ({ isLeft, onClick }) => {
+  return (
+    <div className="group relative flex justify-center items-center text-zinc-600 text-sm font-bold" style={{ pointerEvents: 'auto' }}>
+      <div className="absolute opacity-0 group-hover:opacity-100 group-hover:-translate-y-[150%] -translate-y-[300%] duration-500 group-hover:delay-200 skew-y-[10deg] group-hover:skew-y-0 shadow-md">
+        <div className="bg-[#ffffff] text-[#000000] border border-[#000000]/10 flex items-center gap-1 p-2 py-1.5 rounded-md whitespace-nowrap">
+          <span>{isLeft ? 'Previous' : 'Next'}</span>
+        </div>
+        <div className="shadow-md bg-[#ffffff] absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 rotate-45 p-1 w-3 h-3" />
+        <div className="rounded-md bg-white group-hover:opacity-0 group-hover:scale-[115%] group-hover:delay-500 duration-500 w-full h-full absolute top-0 left-0">
+          <div className="border-b border-r border-[#000000]/10 bg-white absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 rotate-45 w-3 h-3 p-1" />
+        </div>
+      </div>
+      <div onClick={onClick} className="shadow-lg flex items-center group-hover:gap-2 bg-gradient-to-br from-[#000000] to-[#222222] p-3 rounded-full cursor-pointer duration-300">
+        {isLeft ? (
+          <svg fill="none" viewBox="0 0 24 24" height="20px" width="20px" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        ) : (
+          <svg fill="none" viewBox="0 0 24 24" height="20px" width="20px" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        )}
+        <span className="text-[0px] group-hover:text-sm duration-300 text-[#ffffff]" style={{ paddingRight: '4px' }}>
+          {isLeft ? 'Prev' : 'Next'}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+const Team = () => {
+  const [rotation, setRotation] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handlePrev = () => setRotation(r => r + 45); // 360 / 8 cards = 45 degrees
+  const handleNext = () => setRotation(r => r - 45);
+
+  useEffect(() => {
+    if (isHovered) return;
+    const interval = setInterval(() => {
+      setRotation(r => r + 45); // Move visually from Left to Right
+    }, 2000); // Automatically move every 2 seconds
+    return () => clearInterval(interval);
+  }, [isHovered]);
+  return (
+    <TeamSection id="team" className="reveal-hidden">
+      <IntroText>
+        We are Unified Media, a creative agency helping brands grow through design, video editing, and storytelling.
+      </IntroText>
+      
+      <CarouselContainer 
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <Controls>
+          <TooltipButton isLeft={true} onClick={handlePrev} />
+          <TooltipButton isLeft={false} onClick={handleNext} />
+        </Controls>
+        <div 
+          className="inner" 
+          style={{ 
+            '--quantity': 8, 
+            transform: `perspective(1200px) rotateX(-10deg) rotateY(${rotation}deg)` 
+          }}
+        >
+          {teamMembers.map((member, index) => {
+            const normalizedRotation = rotation % 360;
+            const positiveRotation = normalizedRotation <= 0 ? Math.abs(normalizedRotation) : 360 - normalizedRotation;
+            const activeIndex = Math.round(positiveRotation / 45) % 8;
+            const isActive = index === activeIndex;
+
+            return (
+              <Card 
+                key={index} 
+                className={`team-card reveal-hidden delay-100 ${isActive ? 'active' : ''}`} 
+                style={{ '--index': index }}
+              >
+                <ImageContainer>
+                  <Image src={`https://randomuser.me/api/portraits/${member.img}`} alt={member.name} />
+                </ImageContainer>
+                <Info>
+                  <Name>{member.name}</Name>
+                  <Role>{member.role}</Role>
+                </Info>
+                <Overlay className="overlay">
+                  <Description>{member.desc}</Description>
+                  <ContactInfo>
+                    <div>
+                      <InstagramIcon />
+                      <span>{member.instagram}</span>
+                    </div>
+                    <div>
+                      <PhoneIcon />
+                      <span>{member.phone}</span>
+                    </div>
+                    <div>
+                      <LinkedInIcon />
+                      <span>{member.linkedin}</span>
+                    </div>
+                  </ContactInfo>
+                </Overlay>
+              </Card>
+            );
+          })}
+        </div>
+      </CarouselContainer>
+
+      <ButtonContainer className="reveal-hidden delay-200">
+        <JoinButton>
+          <span>Join Our Team</span>
+        </JoinButton>
+      </ButtonContainer>
+    </TeamSection>
+  );
+};
+
+export default Team;

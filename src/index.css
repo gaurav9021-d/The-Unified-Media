@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #000000;
+  --color-background: #ffffff;
+  --color-text: #000000;
+  
+  --font-sans: "Outfit", "Inter", sans-serif;
+  --font-serif: "Outfit", "Inter", sans-serif; 
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@utility reveal-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@utility reveal-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+@utility delay-100 { transition-delay: 100ms; }
+@utility delay-200 { transition-delay: 200ms; }
+@utility delay-300 { transition-delay: 300ms; }
+@utility delay-400 { transition-delay: 400ms; }
+@utility delay-500 { transition-delay: 500ms; }
+
+.arch-mask {
+  border-radius: 999px 999px 0 0;
+}
