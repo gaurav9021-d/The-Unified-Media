@@ -28,7 +28,7 @@ const Navbar = () => {
       >
         <div className="px-6 md:px-12 flex justify-between items-center max-w-7xl mx-auto w-full">
           <div className="text-xl md:text-2xl font-bold tracking-tight text-primary z-50 relative">
-            Unified Media
+            The Unified Media
           </div>
           
           <nav className="hidden md:flex gap-10 text-sm font-medium">
