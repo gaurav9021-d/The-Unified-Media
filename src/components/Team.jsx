@@ -318,13 +318,13 @@ const JoinButton = styled.button`
 
 const teamMembers = [
   { name: 'Arundhati Shinde', role: 'Director of Operations', desc: 'Oversees organizational planning, operational execution, and cross-functional coordination to ensure seamless workflow.', img: 'women/32.jpg', instagram: '@arundhatiiii_shindeee', phone: '+918087123809' },
-  { name: 'Sakshant Waghmare', role: 'Director of Digital Media', desc: 'Manages digital platforms, social media presence, online campaigns, and audience engagement strategies.', img: 'men/44.jpg', instagram: '@sakshant_digital', phone: '+918468827254' },
+  { name: 'Sakshant Waghmare', role: 'Director of Digital Media', desc: 'Manages digital platforms, social media presence, online campaigns, and audience engagement strategies.', img: 'men/44.jpg', instagram: '@snappybugzz', phone: '+918468827254' },
   { name: 'Samiksha Bansod', role: 'Director of Content Strategy', desc: 'Develops content strategies, oversees editorial planning, and ensures consistent brand messaging across all platforms.', img: 'women/55.jpg', instagram: '@sam_ik_sha_007', phone: '+919022157466' },
   { name: 'Aarya Khetan', role: 'Director of Public Relations & Partnerships', desc: 'Builds strategic partnerships, manages public relations, and strengthens stakeholder and media relationships.', img: 'women/60.jpg', instagram: '@aarya_pr', phone: '+917517419611' },
-  { name: 'Gaurav Dhage', role: 'Director of Design & Technology', desc: 'Leads visual design, branding, and technology initiatives to enhance creative and digital experiences.', img: 'men/67.jpg', instagram: '@gaurav_design', phone: '+919021138860' },
+  { name: 'Gaurav Dhage', role: 'Director of Design & Technology', desc: 'Leads visual design, branding, and technology initiatives to enhance creative and digital experiences.', img: 'men/67.jpg', instagram: '@gaurvfx_', phone: '+919021138860' },
   { name: 'Gokul Pawar', role: 'Director of Marketing & Media Production', desc: 'Directs marketing campaigns and supervises multimedia production, including photography, videography, and promotional content.', img: 'men/75.jpg', instagram: '@_official_gokul_1502', phone: '+917972681033' },
   { name: 'Adhishri Kadu', role: 'Director of Growth & Community Engagement', desc: 'Drives organizational growth through community outreach, engagement initiatives, and strategic collaborations.', img: 'women/82.jpg', instagram: '@___.adhishri.___', phone: '+918767201762' },
-  { name: 'Riaansh Nawale', role: 'Director of Coordination & Support', desc: 'Facilitates administrative coordination, internal communication, and operational support to ensure efficient organizational functioning.', img: 'men/90.jpg', instagram: '@riaansh_coord', phone: '+919309299685' },
+  { name: 'Riaansh Nawale', role: 'Director of Coordination & Support', desc: 'Facilitates administrative coordination, internal communication, and operational support to ensure efficient organizational functioning.', img: 'men/90.jpg', instagram: '@riaansh_sayss', phone: '+919309299685' },
 ];
 
 const LinkedInIcon = () => (
