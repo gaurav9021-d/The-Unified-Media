@@ -4,46 +4,66 @@ import styled from 'styled-components';
 const Pricing = () => {
   const tiers = [
     {
-      name: 'Launch',
-      price: '$999',
-      period: '/month',
-      desc: 'Perfect for emerging brands needing a strong foundation.',
+      name: 'Silver',
+      price: '₹5,999',
+      period: '2 Months + 7 Days Free',
+      desc: 'Essential Instagram management for growing brands.',
       features: [
-        'Basic Social Media Management (1 Platform)',
-        '4 Short-form Videos / Month',
-        'Standard Graphic Design Assets',
-        'Monthly Strategy Call',
-        'Basic Performance Reporting'
+        '2 Posts Every Week',
+        'Story Every Alternate Day',
+        '1 Simple Reel Every Week',
+        'Caption Writing',
+        'Hashtag Research',
+        'Basic Profile Management',
+        'Reel Content Ideas',
+        'Monthly Insights'
       ],
       isPopular: false,
       buttonText: 'Get Started'
     },
     {
-      name: 'Growth',
-      price: '$2,499',
-      period: '/month',
-      desc: 'Comprehensive content pipeline for scaling businesses.',
+      name: 'Gold',
+      price: '₹9,999',
+      period: '2 Months + 7 Days Free',
+      desc: 'Comprehensive Instagram management for scaling businesses.',
       features: [
-        'Dedicated Social Media Management (3 Platforms)',
-        '12 Short-form & 2 Long-form Videos / Month',
-        'Full Branding & UI/UX Support',
-        'Bi-weekly Strategy Meetings',
-        'Advanced Analytics & Growth Tracking'
+        '2 Posts Every Week',
+        'Daily Stories',
+        '1 Reel Every Week',
+        'Professional Captions',
+        'Hashtag Research',
+        'Profile Optimization',
+        'Reel Content Writing',
+        'Auto Reply Setup',
+        'Monthly Analytics Report',
+        'Festival Posts'
       ],
       isPopular: true,
       buttonText: 'Scale Now'
     },
     {
-      name: 'Domination',
-      price: 'Custom',
-      period: '',
-      desc: 'Elite level creative direction and total brand takeover.',
+      name: 'Platinum',
+      price: '₹14,999',
+      period: '2 Months + 11 Days Free',
+      desc: 'Premium Instagram management with complete brand takeover.',
       features: [
-        'Omnichannel Management (All Platforms)',
-        'Unlimited Video Output',
-        'Dedicated Art Director & Production Team',
-        'Daily Communication via Slack',
-        'Complete Revenue & Conversion Tracking'
+        '3 Premium Posts Every Week',
+        'Daily Stories',
+        '2 Professionally Edited Reels Every Week',
+        'LinkedIn & Instagram Posting',
+        '2 Paid Ad Campaigns Every 15 Days',
+        'Hashtag Research',
+        'SEO-Friendly Captions',
+        'Reel Script Writing',
+        'Festival Creatives',
+        'Business Card Design',
+        'Auto Reply Setup',
+        'DM & Comment Management',
+        'Monthly Performance Report',
+        'Growth Strategy Consultation',
+        'Profile Optimization',
+        'Highlight Covers',
+        'Content Calendar'
       ],
       isPopular: false,
       buttonText: 'Contact Us'
