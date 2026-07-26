@@ -317,7 +317,7 @@ const JoinButton = styled.button`
 `;
 
 const teamMembers = [
-  { name: 'Arundhati Shinde', role: 'Director of Operations', desc: 'Oversees organizational planning, operational execution, and cross-functional coordination to ensure seamless workflow.', img: 'women/32.jpg', instagram: '@arundhati_ops', phone: '+918087123809' },
+  { name: 'Arundhati Shinde', role: 'Director of Operations', desc: 'Oversees organizational planning, operational execution, and cross-functional coordination to ensure seamless workflow.', img: 'women/32.jpg', instagram: '@arundhatiiii_shindeee', phone: '+918087123809' },
   { name: 'Sakshant Waghmare', role: 'Director of Digital Media', desc: 'Manages digital platforms, social media presence, online campaigns, and audience engagement strategies.', img: 'men/44.jpg', instagram: '@sakshant_digital', phone: '+918468827254' },
   { name: 'Samiksha Bansod', role: 'Director of Content Strategy', desc: 'Develops content strategies, oversees editorial planning, and ensures consistent brand messaging across all platforms.', img: 'women/55.jpg', instagram: '@samiksha_content', phone: '+919022157466' },
   { name: 'Aarya Khetan', role: 'Director of Public Relations & Partnerships', desc: 'Builds strategic partnerships, manages public relations, and strengthens stakeholder and media relationships.', img: 'women/60.jpg', instagram: '@aarya_pr', phone: '+917517419611' },
