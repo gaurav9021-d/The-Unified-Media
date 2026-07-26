@@ -323,7 +323,7 @@ const teamMembers = [
   { name: 'Aarya Khetan', role: 'Director of Public Relations & Partnerships', desc: 'Builds strategic partnerships, manages public relations, and strengthens stakeholder and media relationships.', img: 'women/60.jpg', instagram: '@aarya_pr', phone: '+917517419611' },
   { name: 'Gaurav Dhage', role: 'Director of Design & Technology', desc: 'Leads visual design, branding, and technology initiatives to enhance creative and digital experiences.', img: 'men/67.jpg', instagram: '@gaurav_design', phone: '+919021138860' },
   { name: 'Gokul Pawar', role: 'Director of Marketing & Media Production', desc: 'Directs marketing campaigns and supervises multimedia production, including photography, videography, and promotional content.', img: 'men/75.jpg', instagram: '@gokul_media', phone: '+917972681033' },
-  { name: 'Adhishri Kadu', role: 'Director of Growth & Community Engagement', desc: 'Drives organizational growth through community outreach, engagement initiatives, and strategic collaborations.', img: 'women/82.jpg', instagram: '@adhishri_growth', phone: '+918767201762' },
+  { name: 'Adhishri Kadu', role: 'Director of Growth & Community Engagement', desc: 'Drives organizational growth through community outreach, engagement initiatives, and strategic collaborations.', img: 'women/82.jpg', instagram: '@___.adhishri.___', phone: '+918767201762' },
   { name: 'Riaansh Nawale', role: 'Director of Coordination & Support', desc: 'Facilitates administrative coordination, internal communication, and operational support to ensure efficient organizational functioning.', img: 'men/90.jpg', instagram: '@riaansh_coord', phone: '+919309299685' },
 ];
 
